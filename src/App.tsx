@@ -10,7 +10,7 @@ import { FlashcardsScreen } from './pages/flashcards';
 import { SaveGuard } from './components/layout/save';
 import { useTheme } from './core/theme';
 import { useRouteKey } from './core/routeEvents';
-import { Analytics } from "@vercel/analytics/next";
+import { Analytics } from "@vercel/analytics/react";
 
 
 
