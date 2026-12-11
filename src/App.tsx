@@ -10,6 +10,9 @@ import { FlashcardsScreen } from './pages/flashcards';
 import { SaveGuard } from './components/layout/save';
 import { useTheme } from './core/theme';
 import { useRouteKey } from './core/routeEvents';
+import { Analytics } from "@vercel/analytics/next";
+
+
 
 function Shell({ children, study }) {
     const xp = study.totals.xp || 0;
@@ -107,6 +110,7 @@ export function App() {
                     </Shell>
                 </div>
             </FileCard>
+            <Analytics />
         </StudyContext.Provider>
     );
 }
