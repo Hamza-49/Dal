@@ -1,0 +1,109 @@
+{
+  "semester": "semester-5",
+  "title": "الفصل الخامس",
+  "schemaVersion": "1.0.0",
+  "subjects": [
+    {
+      "id": "subject-1",
+      "order": 1,
+      "name": "تقنيات التواصل والتحرير الإداري",
+      "code": "S5-M1",
+      "description": "بنك أسئلة مادة تقنيات التواصل والتحرير الإداري، مبني حصرا على العرض المحاضري (86 شريحة) والدليل التكميلي (42 صفحة).",
+      "dataFile": "/data/subject-redaction-administrative.json",
+      "comprehensiveExamConfig": {
+        "id": "comp-exam-subject-1",
+        "title": "الاختبار الشامل – تقنيات التواصل والتحرير الإداري",
+        "durationMinutes": 30,
+        "questionCount": 20,
+        "balanceByModule": true,
+        "mixDifficulties": true,
+        "avoidConsecutiveConceptId": true
+      }
+    },
+    {
+      "id": "subject-2",
+      "order": 2,
+      "name": "الصفقات العمومية",
+      "code": "S5-M2",
+      "description": "بنك أسئلة مادة الصفقات العمومية، مبني حصرا على المرسوم رقم 2.22.431 الصادر في 8 مارس 2023 وعلى العرض التقديمي للمادة.",
+      "dataFile": "/data/subject-marches-publics.json",
+      "comprehensiveExamConfig": {
+        "id": "comp-exam-subject-2",
+        "title": "الاختبار الشامل – الصفقات العمومية",
+        "durationMinutes": 30,
+        "questionCount": 20,
+        "balanceByModule": true,
+        "mixDifficulties": true,
+        "avoidConsecutiveConceptId": true
+      }
+    },
+    {
+      "id": "subject-3",
+      "order": 3,
+      "name": "الحكامة الترابية",
+      "code": "S5-M3",
+      "description": "بنك أسئلة مادة الحكامة الترابية، مبني حصرا على محاضرات المادة التسع ومطبوعها وملخص الطالب.",
+      "dataFile": "/data/subject-gouvernance-territoriale.json",
+      "comprehensiveExamConfig": {
+        "id": "comp-exam-subject-3",
+        "title": "الاختبار الشامل – الحكامة الترابية",
+        "durationMinutes": 30,
+        "questionCount": 20,
+        "balanceByModule": true,
+        "mixDifficulties": true,
+        "avoidConsecutiveConceptId": true
+      }
+    },
+    {
+      "id": "subject-4",
+      "order": 4,
+      "name": "القانون الجبائي",
+      "code": "S5-M4",
+      "description": "بنك أسئلة مادة القانون الجبائي، مبني حصرا على مطبوع الأستاذ وعلى العرض التقديمي والمحاضرات.",
+      "dataFile": "/data/subject-droit-fiscal.json",
+      "comprehensiveExamConfig": {
+        "id": "comp-exam-subject-4",
+        "title": "الاختبار الشامل – القانون الجبائي",
+        "durationMinutes": 30,
+        "questionCount": 20,
+        "balanceByModule": true,
+        "mixDifficulties": true,
+        "avoidConsecutiveConceptId": true
+      }
+    },
+    {
+      "id": "subject-5",
+      "order": 5,
+      "name": "المالية المحلية",
+      "code": "S5-M5",
+      "description": "بنك أسئلة مادة المالية المحلية وجبايات الجماعات الترابية، مبني حصرا على محاضرات المادة.",
+      "dataFile": "/data/subject-finances-locales.json",
+      "comprehensiveExamConfig": {
+        "id": "comp-exam-subject-5",
+        "title": "الاختبار الشامل – المالية المحلية",
+        "durationMinutes": 30,
+        "questionCount": 20,
+        "balanceByModule": true,
+        "mixDifficulties": true,
+        "avoidConsecutiveConceptId": true
+      }
+    },
+    {
+      "id": "subject-6",
+      "order": 6,
+      "name": "حكامة المرافق العمومية",
+      "code": "S5-M6",
+      "description": "بنك أسئلة مادة حكامة المرافق العمومية: ماهية المرفق العام وأنواعه. المحاور 3 و4 و5 مقفولة بانتظار مراجعها.",
+      "dataFile": "/data/subject-gouvernance-services-publics.json",
+      "comprehensiveExamConfig": {
+        "id": "comp-exam-subject-6",
+        "title": "الاختبار الشامل – حكامة المرافق العمومية",
+        "durationMinutes": 30,
+        "questionCount": 20,
+        "balanceByModule": false,
+        "mixDifficulties": true,
+        "avoidConsecutiveConceptId": true
+      }
+    }
+  ]
+}

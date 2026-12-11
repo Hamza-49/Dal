@@ -1,0 +1,66 @@
+{
+  "subject": {
+    "id": "subject-N",
+    "name": "اسم المادة",
+    "code": "S5-MN",
+    "description": "وصف مختصر للمادة",
+    "defaultTimerMinutes": 15
+  },
+  "modules": [
+    {
+      "id": "sN-mod-1",
+      "subjectId": "subject-N",
+      "order": 1,
+      "title": "المحور الأول",
+      "summary": "ملخص المحور",
+      "quizzes": [
+        {
+          "id": "sN-mod-1-quiz-1",
+          "moduleId": "sN-mod-1",
+          "subjectId": "subject-N",
+          "title": "اختبار المحور الأول",
+          "description": "وصف الاختبار",
+          "difficulty": "easy",
+          "recommendedDurationMinutes": 10,
+          "shuffleQuestions": true,
+          "shuffleOptions": true,
+          "questions": [
+            {
+              "id": "sN-m1-q1-qcm-1",
+              "subjectId": "subject-N",
+              "moduleId": "sN-mod-1",
+              "quizId": "sN-mod-1-quiz-1",
+              "type": "qcm",
+              "conceptId": "concept-sN-1",
+              "difficulty": "easy",
+              "selectionMode": "single",
+              "prompt": "نص السؤال",
+              "options": [
+                { "id": "opt-a", "text": "الخيار الأول" },
+                { "id": "opt-b", "text": "الخيار الثاني" },
+                { "id": "opt-c", "text": "الخيار الثالث" }
+              ],
+              "correctOptionIds": ["opt-a"],
+              "feedback": {
+                "correctExplanation": "تعليل الجواب الصحيح",
+                "incorrectExplanation": "سبب الخطأ",
+                "commonMistake": "الخطأ الشائع",
+                "additionalNotes": ""
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "sN-fc-1",
+      "subjectId": "subject-N",
+      "moduleId": "sN-mod-1",
+      "front": "وجه البطاقة",
+      "back": "ظهر البطاقة",
+      "tags": ["أساسيات"]
+    }
+  ]
+}
