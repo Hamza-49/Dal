@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FileCard, NavLink, Route, Routes } from '@instinct/files';
 import { StudyContext, useStudyState } from './core/sessionEngine';
 import { DashboardScreen, HomeScreen, MixedScreen, ResultScreen } from './pages/screens';
@@ -9,6 +9,7 @@ import { BankScreen } from './pages/bank';
 import { FlashcardsScreen } from './pages/flashcards';
 import { SaveGuard } from './components/layout/save';
 import { useTheme } from './core/theme';
+import { useRouteKey } from './core/routeEvents';
 
 function Shell({ children, study }) {
     const xp = study.totals.xp || 0;
@@ -16,6 +17,17 @@ function Shell({ children, study }) {
     const intoLevel = xp % 100;
     const { theme, toggle } = useTheme();
     const [menuOpen, setMenuOpen] = useState(false);
+    const routeKey = useRouteKey();
+    const mainRef = useRef(null);
+
+    // كل تنقّل بين الصفحات كيعاود يطلّق أنيميشن الدخول الخفيف
+    useEffect(() => {
+        const node = mainRef.current;
+        if (!node) return;
+        node.classList.remove('is-entering');
+        void node.offsetWidth;
+        node.classList.add('is-entering');
+    }, [routeKey]);
     return (
         <>
             <div className="st-top">
@@ -62,7 +74,7 @@ function Shell({ children, study }) {
                     </div>
                 </div>
             </div>
-            <div className="st-main">
+            <div className="st-main" ref={mainRef}>
                 <SaveGuard />
                 {children}
             </div>

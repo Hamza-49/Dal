@@ -26,9 +26,78 @@
         } catch (e) {}
       })();
     </script>
+    <style>
+      /* شاشة التحميل: كتبان فـ HTML قبل ما يوصل التطبيق، وكتحيط بالشاشة كاملة
+         حتى ما يبانش فراغ. التطبيق كيحيدها بيد ما يرسم المحتوى. */
+      html, body { margin: 0; background: #f4f5f9; }
+      html[data-theme='dark'], html[data-theme='dark'] body { background: #10121c; }
+      #dal-boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #f4f5f9;
+        color: #1f2430;
+        font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+        transition: opacity 220ms ease;
+      }
+      html[data-theme='dark'] #dal-boot { background: #10121c; color: #e9ecf7; }
+      #dal-boot[data-state='done'] { opacity: 0; pointer-events: none; }
+      .dal-boot-logo { width: 76px; height: 76px; object-fit: contain; }
+      .dal-boot-name { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: 0.5px; }
+      .dal-boot-bar {
+        position: relative;
+        width: 168px;
+        height: 4px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: #e7e9f2;
+      }
+      html[data-theme='dark'] .dal-boot-bar { background: #2b3047; }
+      .dal-boot-bar i {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 40%;
+        border-radius: 999px;
+        background: #4f46e5;
+        animation: dal-boot-slide 1100ms ease-in-out infinite;
+      }
+      html[data-theme='dark'] .dal-boot-bar i { background: #9a9bfb; }
+      .dal-boot-note { margin: 0; font-size: 12.5px; color: #7b8194; }
+      html[data-theme='dark'] .dal-boot-note { color: #8e94ad; }
+      .dal-boot-slow { display: none; margin: 0; font-size: 12.5px; color: #b45309; }
+      #dal-boot[data-slow='1'] .dal-boot-slow { display: block; }
+      @keyframes dal-boot-slide {
+        0% { left: -40%; }
+        100% { left: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dal-boot-bar i { animation: none; width: 100%; opacity: 0.55; }
+        #dal-boot { transition: none; }
+      }
+    </style>
   </head>
   <body>
+    <div id="dal-boot" role="status" aria-live="polite">
+      <img class="dal-boot-logo" src="/logo-256.png" alt="" width="76" height="76" />
+      <p class="dal-boot-name">دال</p>
+      <div class="dal-boot-bar" aria-hidden="true"><i></i></div>
+      <p class="dal-boot-note">جارٍ تحميل المحتوى…</p>
+      <p class="dal-boot-slow">التحميل كيطول. إذا بقا هاك، عاود حمّل الصفحة.</p>
+    </div>
     <div id="root"></div>
+    <script>
+      // إذا طال التحميل بزاف، نبانو تنبيه صادق بدل ما نبقاو غير كننتسناو
+      setTimeout(function () {
+        var boot = document.getElementById('dal-boot');
+        if (boot && boot.dataset.state !== 'done') boot.dataset.slow = '1';
+      }, 12000);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

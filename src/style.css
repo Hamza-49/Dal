@@ -860,3 +860,69 @@ textarea.st-select {
 .st-faint {
     color: var(--faint);
 }
+
+/* ==========================================================================
+   الحركة: انتقالات خفيفة بين الصفحات وظهور تدريجي للحاويات.
+   كلشي كيتوقف كلياً مع prefers-reduced-motion.
+   ========================================================================== */
+
+@keyframes st-rise {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes st-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* انتقال الصفحة: شفافية فقط، بلا transform، حتى ما يتأثرش الـ sticky */
+    .st-main.is-entering {
+        animation: st-fade 180ms ease both;
+    }
+
+    .st-hero,
+    .st-card,
+    .st-stat,
+    .st-subject,
+    .st-axrow,
+    .st-qcard,
+    .st-corr,
+    .st-flash {
+        animation: st-rise 200ms ease both;
+    }
+
+    /* تتابع خفيف فـ الشبكات، ما كيتجاوزش 80ms */
+    .st-grid3 > *:nth-child(2),
+    .st-stats > *:nth-child(2) {
+        animation-delay: 40ms;
+    }
+    .st-grid3 > *:nth-child(3),
+    .st-stats > *:nth-child(3) {
+        animation-delay: 80ms;
+    }
+    .st-stats > *:nth-child(4) {
+        animation-delay: 80ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .st-main.is-entering,
+    .st-hero,
+    .st-card,
+    .st-stat,
+    .st-subject,
+    .st-axrow,
+    .st-qcard,
+    .st-corr,
+    .st-flash {
+        animation: none !important;
+    }
+}
